@@ -1,0 +1,317 @@
+:root {
+  color-scheme: light;
+  --bg: #0f1410;
+  --panel: rgba(239, 226, 194, 0.9);
+  --panel-strong: #efe2c2;
+  --ink: #171411;
+  --accent: #7a2418;
+  --accent-soft: #b44a2c;
+  --gold: #c99b47;
+  --green: #274635;
+  --mist: #d7c9ab;
+  --line: rgba(23, 20, 17, 0.14);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+  background:
+    radial-gradient(circle at top left, rgba(201, 155, 71, 0.18), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(122, 36, 24, 0.24), transparent 30%),
+    linear-gradient(135deg, #0f1410 0%, #223022 100%);
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.shell {
+  width: min(1440px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  color: #f2e5c6;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #c99b47;
+  margin: 0 0 8px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  margin: 0 0 12px;
+}
+
+.heroText {
+  margin: 0;
+  max-width: 720px;
+  color: rgba(242, 229, 198, 0.8);
+}
+
+.statusRibbon {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.statusRibbon span,
+.panel,
+.bookCard,
+.benchCard,
+.generalSlot,
+.settlementCard,
+.logRow {
+  backdrop-filter: blur(10px);
+}
+
+.statusRibbon span {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(239, 226, 194, 0.12);
+  border: 1px solid rgba(239, 226, 194, 0.16);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 320px 1fr 360px;
+  gap: 18px;
+  align-items: start;
+}
+
+.leftColumn,
+.centerColumn,
+.rightColumn {
+  display: grid;
+  gap: 18px;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(239, 226, 194, 0.96), rgba(215, 201, 171, 0.9));
+  border: 1px solid rgba(122, 36, 24, 0.12);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.panelHeader h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.muted {
+  color: rgba(23, 20, 17, 0.64);
+}
+
+.bookGrid,
+.formationGrid,
+.logList {
+  display: grid;
+  gap: 12px;
+}
+
+.bookCard,
+.generalSlot,
+.subPanel,
+.benchCard,
+.settlementCard,
+.logRow {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 250, 236, 0.68);
+}
+
+.bookCard {
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.bookCard.active {
+  border-color: rgba(122, 36, 24, 0.48);
+  background: rgba(201, 155, 71, 0.18);
+}
+
+.inlineStats,
+.actionRow,
+.listRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inlineStats {
+  margin: 14px 0;
+}
+
+.actionRow {
+  flex-wrap: wrap;
+}
+
+.primaryButton,
+.ghostButton {
+  border-radius: 999px;
+  padding: 10px 16px;
+  border: none;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, #7a2418, #b44a2c);
+  color: #fff2df;
+}
+
+.ghostButton {
+  background: rgba(39, 70, 53, 0.1);
+  color: var(--green);
+  border: 1px solid rgba(39, 70, 53, 0.2);
+}
+
+.mapPanel {
+  overflow: hidden;
+}
+
+.mapCanvas {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(201, 155, 71, 0.24), transparent 26%),
+    linear-gradient(180deg, rgba(247, 236, 211, 0.95), rgba(222, 207, 177, 0.92));
+  border: 1px solid rgba(23, 20, 17, 0.08);
+}
+
+.mapEdge {
+  stroke: rgba(39, 70, 53, 0.32);
+  stroke-width: 4;
+}
+
+.mapNodeGroup {
+  cursor: pointer;
+}
+
+.mapNode {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 4;
+  transition: transform 160ms ease;
+}
+
+.mapNodeGroup:hover .mapNode {
+  transform: scale(1.08);
+}
+
+.mapNode.active {
+  stroke: #7a2418;
+}
+
+.danger-1 {
+  fill: #6a9a72;
+}
+
+.danger-2 {
+  fill: #c99b47;
+}
+
+.danger-3 {
+  fill: #9c3d2e;
+}
+
+.mapLabel {
+  font-size: 16px;
+  fill: #171411;
+}
+
+.mapMeta {
+  font-size: 12px;
+  fill: rgba(23, 20, 17, 0.62);
+}
+
+.mapLegend {
+  margin-top: 12px;
+  color: rgba(23, 20, 17, 0.7);
+}
+
+.generalSlot {
+  min-height: 138px;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.generalSlot em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.benchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.benchCard,
+.subPanel,
+.settlementCard,
+.logRow {
+  padding: 12px 14px;
+}
+
+.subPanel {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.logList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1200px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: min(100vw - 20px, 100%);
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logList {
+    grid-template-columns: 1fr;
+  }
+}
